@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1 (2026-12-05)
+- Fixed: the toolbar panel showed two scrollbars (page + list). Only the list scrolls now.
+- README with sample screenshots, non-commercial license.
+
 ## 1.6.0 (2026-12-05)
 - "Side tab" setting in the panel footer: on every site (default), only on Moodle, or off. Applies live to open tabs.
 - Fixed: the side tab could crash if saved settings were read before the panel frame variable existed.

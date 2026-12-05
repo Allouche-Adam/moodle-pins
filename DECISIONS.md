@@ -1,5 +1,10 @@
 # Decisions
 
+## Public repo, custom non-commercial license (2026-12-05)
+Chosen: a short plain-English license: free for non-commercial use, paid license needed to make money from it.
+Why: author's terms. Rejected: MIT (allows selling), PolyForm Noncommercial (fits, but has no "pay me" path stated and is long).
+Affects: not an OSI "open source" license; screenshots use sample courses so no personal data is published.
+
 ## Side tab setting: everywhere / Moodle only / off (2026-12-05)
 Chosen: a select in the panel footer, stored as "tabMode"; content.js hides its host element to match.
 Why: some people only want it on Moodle. Default stays "everywhere" so current users see no change.

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Moodle Pins",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "All my IUT Moodle classes in one panel, grouped by semester, with pins and one-click grades.",
   "permissions": ["storage"],
   "host_permissions": ["https://moodle.iut-tlse3.fr/*"],
