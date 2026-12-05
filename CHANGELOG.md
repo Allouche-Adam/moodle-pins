@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 (2026-12-05)
+- The class list now opens from the toolbar icon (popup) instead of a floating button on Moodle pages.
+- Links open in a new tab.
+
 ## 1.0.0 (2026-12-05)
 - First version: floating "Classes" button on Moodle, panel with Pinned / Semester N / Other groups,
   Grades + Report buttons per course, pins and open groups saved locally.

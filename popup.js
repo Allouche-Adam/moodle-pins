@@ -1,5 +1,5 @@
 // Moodle Pins: a panel listing every enrolled course, grouped by semester code.
-const BASE = location.origin;
+const BASE = "https://moodle.iut-tlse3.fr";
 const PIN_KEY = "pins";
 const OPEN_KEY = "openGroups";
 
@@ -11,15 +11,16 @@ function semesterOf(course) {
   return m ? Number(m[1]) : null;
 }
 
-// The sesskey is Moodle's anti-CSRF token; every logged-in page has it in the logout link.
-function findSesskey() {
-  const a = document.querySelector('a[href*="logout.php?sesskey="]');
-  return a ? new URL(a.href).searchParams.get("sesskey") : null;
+// The sesskey is Moodle's anti-CSRF token. The popup isn't a Moodle page, so it loads the
+// dashboard (your login cookies go along thanks to host_permissions) and reads it from M.cfg.
+async function findSesskey() {
+  const html = await (await fetch(`${BASE}/my/`)).text();
+  return html.match(/"sesskey":"([^"]+)"/)?.[1] ?? null;
 }
 
 async function fetchCourses() {
-  const sesskey = findSesskey();
-  if (!sesskey) throw new Error("Not logged in to Moodle (no session key on this page).");
+  const sesskey = await findSesskey();
+  if (!sesskey) throw new Error("Not logged in to Moodle. Log in at moodle.iut-tlse3.fr, then reopen this.");
   const res = await fetch(`${BASE}/lib/ajax/service.php?sesskey=${sesskey}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -64,16 +65,16 @@ function courseRow(c, pinned, onPin) {
       el("button", { class: "mp-pin", title: pinned ? "Unpin" : "Pin to top", "aria-pressed": String(pinned), onclick: () => onPin(c.id) }, pinned ? "★" : "☆")));
 }
 
-async function render(panel, courses) {
+async function render(courses) {
   const pins = await store.get(PIN_KEY, []);
   const open = await store.get(OPEN_KEY, { pinned: true });
-  const body = panel.querySelector(".mp-body");
+  const body = document.querySelector(".mp-body");
   body.replaceChildren();
 
   const togglePin = async (id) => {
     const p = await store.get(PIN_KEY, []);
     store.set(PIN_KEY, p.includes(id) ? p.filter((x) => x !== id) : [...p, id]);
-    render(panel, courses);
+    render(courses);
   };
 
   // Newest semester first; courses without a code go last in "Other".
@@ -97,20 +98,14 @@ async function render(panel, courses) {
   }
 }
 
-function init() {
-  const panel = el("aside", { class: "mp-panel", hidden: "" },
-    el("header", {}, el("strong", {}, "My classes"),
-      el("button", { class: "mp-close", title: "Close", onclick: () => (panel.hidden = true) }, "×")),
-    el("div", { class: "mp-body" }, el("p", { class: "mp-msg" }, "Loading…")));
-  let loaded = false;
-  const fab = el("button", { class: "mp-fab", title: "My classes" , onclick: async () => {
-    panel.hidden = !panel.hidden;
-    if (panel.hidden || loaded) return;
-    try { await render(panel, await fetchCourses()); loaded = true; }
-    catch (e) { panel.querySelector(".mp-body").replaceChildren(el("p", { class: "mp-msg mp-err" }, e.message)); }
-  }}, "Classes");
-  document.body.append(fab, panel);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") panel.hidden = true; });
-}
+// Links in a popup would open inside the popup, so send every link to a new tab instead.
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href]");
+  if (!a) return;
+  e.preventDefault();
+  chrome.tabs.create({ url: a.href });
+});
 
-if (findSesskey()) init(); // only on logged-in pages
+fetchCourses().then(render).catch((e) => {
+  document.querySelector(".mp-body").replaceChildren(el("p", { class: "mp-msg mp-err" }, e.message));
+});
