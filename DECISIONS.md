@@ -1,5 +1,13 @@
 # Decisions
 
+## Floating button everywhere, panel = popup.html in an iframe (2026-12-05)
+Chosen: a content script on all sites adds a button; clicking it shows popup.html in an iframe. Toolbar popup kept.
+Why: user wanted the list one click away on any page. One UI file serves both, and the iframe runs as an
+extension page, so it can reach Moodle with your cookies from any site (a plain content script could not).
+Rejected: copying the panel into the content script (two copies to keep in sync).
+Affects: reverses part of "Toolbar popup instead of on-page button" below. Chrome now warns the extension
+can "read and change data on all websites" because of `<all_urls>`. The iframe is created on first click only.
+
 ## Toolbar popup instead of an on-page button (2026-12-05)
 Chosen: `action.default_popup`; the popup loads /my/ to read the sesskey, then calls the course API.
 Why: the user didn't want a button covering Moodle. Rejected: keeping the floating button.

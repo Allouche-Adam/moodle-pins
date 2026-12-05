@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0 (2026-12-05)
+- Floating "Classes" button on every website, opening the same list as the toolbar popup.
+
 ## 1.2.0 (2026-12-05)
 - Toolbar and extensions-page icon (orange bookmark over a list).
 
