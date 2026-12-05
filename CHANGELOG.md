@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 (2026-12-05)
+- Opens instantly: the course list is cached and refreshed quietly in the background.
+- The Moodle session key is cached too, so opening no longer loads the whole dashboard; it is refetched only when Moodle says it expired.
+- Pinning keeps your scroll position; the list only redraws when something changed.
+- If Moodle can't be reached, the cached list stays clickable with the error on top.
+
 ## 1.3.0 (2026-12-05)
 - "Classes" tab on the right edge of every website (mid-height, clear of menus and corner buttons), opening the same list as the toolbar popup.
 

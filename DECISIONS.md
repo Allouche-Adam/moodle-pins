@@ -1,5 +1,12 @@
 # Decisions
 
+## Show the cached list first, refresh in the background (2026-12-05)
+Chosen: courses, sesskey, pins and open groups live in chrome.storage.local; the panel draws from it, then fetches.
+Why: the popup is destroyed on close and the side panel on every page change, so each open was a cold start.
+Rejected: keeping a background service worker alive (MV3 kills it anyway).
+Risk, stated: a course you just joined appears a second later, after the refresh. Errors still show, above the cached list.
+The sesskey retry fires only on Moodle's exact `invalidsesskey` error code, not on any failure.
+
 ## Floating button everywhere, panel = popup.html in an iframe (2026-12-05)
 Chosen: a content script on all sites adds a button; clicking it shows popup.html in an iframe. Toolbar popup kept.
 Why: user wanted the list one click away on any page. One UI file serves both, and the iframe runs as an
