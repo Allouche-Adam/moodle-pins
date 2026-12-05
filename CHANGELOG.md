@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.2 (2026-12-05)
+- The Classes tab stays off any page whose URL contains "quiz", on any site (was: Moodle /mod/quiz/ only).
+
 ## 1.4.1 (2026-12-05)
 - The Classes tab no longer appears on Moodle quiz pages (/mod/quiz/...).
 

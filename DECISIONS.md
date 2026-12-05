@@ -1,5 +1,10 @@
 # Decisions
 
+## No Classes tab on any URL containing "quiz" (2026-12-05)
+Chosen: `exclude_globs` "*quiz*" (plus Quiz/QUIZ, globs are case-sensitive), so the script never loads there.
+Why: user wants nothing of the extension on quiz pages, any site. Rejected: Moodle-only /mod/quiz/ rule (too narrow).
+Affects: also hides it on unrelated pages with "quiz" anywhere in the URL (accepted). The toolbar popup can't be hidden per page.
+
 ## Show the cached list first, refresh in the background (2026-12-05)
 Chosen: courses, sesskey, pins and open groups live in chrome.storage.local; the panel draws from it, then fetches.
 Why: the popup is destroyed on close and the side panel on every page change, so each open was a cold start.
