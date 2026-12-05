@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.5.0 (2026-12-05)
+- French / English switch (FR/EN button in the panel header). First open follows the browser language; the choice is saved and the side tab relabels too (Cours / Classes).
+
 ## 1.4.2 (2026-12-05)
 - The Classes tab stays off any page whose URL contains "quiz", on any site (was: Moodle /mod/quiz/ only).
 

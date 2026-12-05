@@ -1,7 +1,7 @@
 /* Moodle orange + navy, list layout like a MAL anime list. */
 body { --mp-accent:#f98012; --mp-navy:#1d2d44; --mp-line:#e3e6ea; font:14px/1.4 system-ui,sans-serif;
   margin:0; width:560px; color:var(--mp-navy); background:#fff; }
-header { padding:10px 14px; background:var(--mp-navy); color:#fff; }
+header { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:var(--mp-navy); color:#fff; }
 .mp-body { max-height:540px; overflow-y:auto; scrollbar-color:var(--mp-accent) transparent; }
 .mp-group summary { cursor:pointer; padding:8px 14px; font-weight:700; background:#f6f7f9;
   border-bottom:1px solid var(--mp-line); display:flex; gap:8px; align-items:center; }
@@ -26,3 +26,5 @@ header { padding:10px 14px; background:var(--mp-navy); color:#fff; }
 .mp-msg { padding:16px; margin:0; }
 .mp-err { color:#b91c1c; }
 body :focus-visible { outline:2px solid var(--mp-accent); outline-offset:2px; }
+.mp-lang { background:none; border:1px solid #fff8; color:#fff; border-radius:6px; padding:2px 8px; font:600 12px system-ui,sans-serif; cursor:pointer; }
+.mp-lang:hover { background:#fff2; }

@@ -18,15 +18,25 @@ if (window.top === window) {
         box-shadow:0 10px 40px #0004; background:#fff; }
       iframe[hidden] { display:none; }
     </style>
-    <button title="My classes" aria-expanded="false">Classes</button>`;
+    <button aria-expanded="false"></button>`;
   const btn = root.querySelector("button");
+  // Tab label follows the language chosen in the panel (stored as "lang").
+  const LABELS = { en: ["Classes", "My classes"], fr: ["Cours", "Mes cours"] };
+  const setLang = (lang) => {
+    const [label, title] = LABELS[lang] ?? LABELS[navigator.language.startsWith("fr") ? "fr" : "en"];
+    btn.textContent = label;
+    btn.title = title;
+    if (frame) frame.title = title;
+  };
+  chrome.storage.local.get("lang", (v) => setLang(v.lang));
+  chrome.storage.onChanged.addListener((c) => { if (c.lang) setLang(c.lang.newValue); });
   let frame = null; // created on first click, so pages don't load Moodle until you ask
 
   const setOpen = (open) => {
     if (open && !frame) {
       frame = document.createElement("iframe");
       frame.src = chrome.runtime.getURL("popup.html");
-      frame.title = "My classes";
+      frame.title = btn.title;
       root.append(frame);
     }
     if (frame) frame.hidden = !open;
