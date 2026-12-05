@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- README: French section; says it works for every IUT Toulouse student and teacher.
 - README: demo GIF of the panel (screenshots/demo.gif, 800 px, 15 fps, 6.8 MB).
 
 ## 1.6.1 (2026-12-05)

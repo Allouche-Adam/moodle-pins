@@ -44,7 +44,26 @@ Works in Chrome, Brave, Edge and other Chromium browsers.
 
 ## Only for IUT Toulouse
 
-It's built for `moodle.iut-tlse3.fr`. Another Moodle would need the address changed in `manifest.json` and `popup.js`.
+It works for **every student and teacher** at IUT Toulouse (Toulouse, Auch, Castres, Tarbes): it asks Moodle for the classes *you* are enrolled in, with your own login. It's built for `moodle.iut-tlse3.fr`. Another Moodle would need the address changed in `manifest.json` and `popup.js`.
+
+## En français
+
+**Tous tes cours Moodle de l'IUT de Toulouse dans un seul panneau, rangés par semestre, à un clic.**
+
+Moodle Pins est une extension Chrome pour le Moodle de l'IUT de Toulouse (Université Toulouse III, Paul Sabatier ; sites de Toulouse, Auch, Castres et Tarbes). Elle marche pour tous les étudiants et enseignants : elle affiche les cours où *tu* es inscrit, avec ta propre connexion Moodle.
+
+- **Rangés par semestre** : les codes des cours de BUT (`R3.05`, `SAE 4.01`…) décident du groupe (Semestre 3, Semestre 4…). Le reste va dans *Autres*.
+- **Épingles** : mets une étoile sur un cours pour le garder en haut.
+- **Notes en un clic** : *Notes* ouvre le résumé des notes du cours, *Relevé* ouvre le carnet de notes.
+- **Instantané** : ta liste est gardée sur ton ordinateur et mise à jour en arrière-plan.
+- **Onglet « Cours »** sur le bord droit de la page, ou l'icône de l'extension. Jamais sur les pages de quiz.
+- **Français / English** : bouton dans l'en-tête du panneau.
+
+**Installer** : télécharge `moodle-pins-vX.Y.Z.zip` depuis la [dernière version](../../releases/latest), décompresse-le, ouvre `chrome://extensions`, active le **Mode développeur**, clique sur **Charger l'extension non empaquetée** et choisis le dossier. Connecte-toi ensuite sur [moodle.iut-tlse3.fr](https://moodle.iut-tlse3.fr). Marche aussi sur Brave, Edge et les autres navigateurs Chromium.
+
+**Vie privée** : ton mot de passe n'est jamais vu ni gardé. L'extension parle seulement à `moodle.iut-tlse3.fr`, sans statistiques ni autre serveur. Tes cours, épingles et réglages restent dans ton navigateur.
+
+**Licence** : gratuit pour un usage non commercial. Pour gagner de l'argent avec, il faut d'abord une licence payante de l'auteur.
 
 ## License
 
