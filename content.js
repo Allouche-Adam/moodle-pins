@@ -6,13 +6,15 @@ if (window.top === window) {
   const root = host.attachShadow({ mode: "closed" });
   root.innerHTML = `
     <style>
-      button { position:fixed; right:20px; bottom:20px; z-index:2147483647; background:#f98012; color:#fff;
-        border:0; border-radius:999px; padding:10px 18px; font:600 14px system-ui,sans-serif;
-        box-shadow:0 4px 14px #0003; cursor:pointer; }
+      /* Slim tab on the right edge, mid-height: clear of site menus at the top and help buttons in corners. */
+      button { position:fixed; right:0; top:50%; transform:translateY(-50%); z-index:2147483647;
+        writing-mode:vertical-rl; background:#f98012; color:#fff; border:0; border-radius:8px 0 0 8px;
+        padding:14px 7px; font:600 13px system-ui,sans-serif; letter-spacing:.5px;
+        box-shadow:-2px 2px 10px #0003; cursor:pointer; }
       button:hover { filter:brightness(1.08); }
       button:focus-visible { outline:2px solid #1d2d44; outline-offset:2px; }
-      iframe { position:fixed; right:20px; bottom:72px; z-index:2147483647; width:560px; height:600px;
-        max-width:calc(100vw - 40px); max-height:calc(100vh - 92px); border:0; border-radius:10px;
+      iframe { position:fixed; right:42px; top:50%; transform:translateY(-50%); z-index:2147483647; width:560px; height:600px;
+        max-width:calc(100vw - 60px); max-height:calc(100vh - 40px); border:0; border-radius:10px;
         box-shadow:0 10px 40px #0004; background:#fff; }
       iframe[hidden] { display:none; }
     </style>
