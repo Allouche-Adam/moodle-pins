@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.1 (2026-12-05)
+- The Classes tab no longer appears on Moodle quiz pages (/mod/quiz/...).
+
 ## 1.4.0 (2026-12-05)
 - Opens instantly: the course list is cached and refreshed quietly in the background.
 - The Moodle session key is cached too, so opening no longer loads the whole dashboard; it is refetched only when Moodle says it expired.
