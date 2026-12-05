@@ -12,7 +12,7 @@ function semesterOf(course) {
 // Everything the panel needs, read from storage in one go so the cached list can draw instantly.
 // The popup is destroyed when it closes (and the side panel on every new page), so without this
 // cache every open would start from zero.
-const state = { pins: [], openGroups: {}, courses: null, sesskey: null,
+const state = { pins: [], openGroups: {}, courses: null, sesskey: null, tabMode: "everywhere",
   lang: navigator.language.startsWith("fr") ? "fr" : "en" }; // first open follows the browser language
 
 const STRINGS = {
@@ -20,12 +20,14 @@ const STRINGS = {
     done: "% done", grades: "Grades", gradesTip: "Grades (course overview)", report: "Report",
     reportTip: "Grades (gradebook report), some teachers use this one", pin: "Pin to top", unpin: "Unpin",
     loggedOut: "Not logged in to Moodle. Log in at moodle.iut-tlse3.fr, then reopen this.",
-    refused: "Moodle refused the course list.", switchTo: "Passer en français" },
+    refused: "Moodle refused the course list.", switchTo: "Passer en français",
+    tabLabel: "Side tab:", everywhere: "On every site", moodle: "Only on Moodle", off: "Off" },
   fr: { title: "Mes cours", loading: "Chargement…", pinned: "Épinglés", semester: "Semestre", other: "Autres",
     done: " % terminé", grades: "Notes", gradesTip: "Notes (vue du cours)", report: "Relevé",
     reportTip: "Notes (rapport du carnet de notes), certains profs utilisent celui-ci", pin: "Épingler en haut",
     unpin: "Désépingler", loggedOut: "Pas connecté à Moodle. Connecte-toi sur moodle.iut-tlse3.fr, puis rouvre ceci.",
-    refused: "Moodle a refusé la liste des cours.", switchTo: "Switch to English" },
+    refused: "Moodle a refusé la liste des cours.", switchTo: "Switch to English",
+    tabLabel: "Onglet latéral :", everywhere: "Sur tous les sites", moodle: "Seulement sur Moodle", off: "Désactivé" },
 };
 const t = (key) => STRINGS[state.lang][key];
 const save = (key) => chrome.storage.local.set({ [key]: state[key] });
@@ -94,6 +96,10 @@ function render() {
   const toggle = document.querySelector(".mp-lang");
   toggle.textContent = state.lang === "fr" ? "EN" : "FR";
   toggle.title = t("switchTo");
+  document.querySelector(".mp-tab-label").textContent = t("tabLabel") + " ";
+  const mode = document.querySelector(".mp-tab-mode");
+  for (const o of mode.options) o.textContent = t(o.value);
+  mode.value = state.tabMode;
   const { courses, pins, openGroups } = state;
   const body = document.querySelector(".mp-body");
   if (!courses) return body.replaceChildren(el("p", { class: "mp-msg" }, t("loading")));
@@ -146,6 +152,11 @@ chrome.storage.local.get(Object.keys(state), async (saved) => {
     state.lang = state.lang === "fr" ? "en" : "fr";
     save("lang"); // content.js listens for this to relabel the side tab
     render();
+  });
+  // content.js listens for "tabMode" and shows/hides the side tab on open pages right away.
+  document.querySelector(".mp-tab-mode").addEventListener("change", (e) => {
+    state.tabMode = e.target.value;
+    save("tabMode");
   });
   render(); // instant: last known list (or "Loading…")
   try {

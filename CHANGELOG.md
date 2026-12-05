@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0 (2026-12-05)
+- "Side tab" setting in the panel footer: on every site (default), only on Moodle, or off. Applies live to open tabs.
+- Fixed: the side tab could crash if saved settings were read before the panel frame variable existed.
+
 ## 1.5.0 (2026-12-05)
 - French / English switch (FR/EN button in the panel header). First open follows the browser language; the choice is saved and the side tab relabels too (Cours / Classes).
 

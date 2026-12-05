@@ -1,5 +1,11 @@
 # Decisions
 
+## Side tab setting: everywhere / Moodle only / off (2026-12-05)
+Chosen: a select in the panel footer, stored as "tabMode"; content.js hides its host element to match.
+Why: some people only want it on Moodle. Default stays "everywhere" so current users see no change.
+Rejected: removing `<all_urls>` for Moodle-only users (permissions can't change per user without a reinstall).
+Affects: the script still loads on every site (hidden), so Chrome's "all websites" warning remains.
+
 ## No Classes tab on any URL containing "quiz" (2026-12-05)
 Chosen: `exclude_globs` "*quiz*" (plus Quiz/QUIZ, globs are case-sensitive), so the script never loads there.
 Why: user wants nothing of the extension on quiz pages, any site. Rejected: Moodle-only /mod/quiz/ rule (too narrow).

@@ -3,6 +3,7 @@
 // A shadow root keeps the website's CSS from restyling the button, and ours from leaking out.
 if (window.top === window) {
   const host = document.createElement("div");
+  host.style.display = "none"; // hidden until the saved "Side tab" setting is read, so "Off" never flashes
   const root = host.attachShadow({ mode: "closed" });
   root.innerHTML = `
     <style>
@@ -20,6 +21,7 @@ if (window.top === window) {
     </style>
     <button aria-expanded="false"></button>`;
   const btn = root.querySelector("button");
+  let frame = null; // created on first click, so pages don't load Moodle until you ask
   // Tab label follows the language chosen in the panel (stored as "lang").
   const LABELS = { en: ["Classes", "My classes"], fr: ["Cours", "Mes cours"] };
   const setLang = (lang) => {
@@ -28,9 +30,16 @@ if (window.top === window) {
     btn.title = title;
     if (frame) frame.title = title;
   };
-  chrome.storage.local.get("lang", (v) => setLang(v.lang));
-  chrome.storage.onChanged.addListener((c) => { if (c.lang) setLang(c.lang.newValue); });
-  let frame = null; // created on first click, so pages don't load Moodle until you ask
+  // "Side tab" setting from the panel: everywhere (default) / only on Moodle / off.
+  const setMode = (mode = "everywhere") => {
+    const show = mode === "everywhere" || (mode === "moodle" && location.hostname === "moodle.iut-tlse3.fr");
+    host.style.display = show ? "" : "none";
+  };
+  chrome.storage.local.get(["lang", "tabMode"], (v) => { setLang(v.lang); setMode(v.tabMode); });
+  chrome.storage.onChanged.addListener((c) => {
+    if (c.lang) setLang(c.lang.newValue);
+    if (c.tabMode) setMode(c.tabMode.newValue);
+  });
 
   const setOpen = (open) => {
     if (open && !frame) {
