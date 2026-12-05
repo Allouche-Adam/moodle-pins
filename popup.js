@@ -30,6 +30,7 @@ const STRINGS = {
     tabLabel: "Onglet latéral :", everywhere: "Sur tous les sites", moodle: "Seulement sur Moodle", off: "Désactivé" },
 };
 const t = (key) => STRINGS[state.lang][key];
+if (window.top !== window) document.documentElement.classList.add("mp-in-frame"); // opened from the side tab
 const save = (key) => chrome.storage.local.set({ [key]: state[key] });
 
 // The sesskey is Moodle's anti-CSRF token. The popup isn't a Moodle page, so it loads the

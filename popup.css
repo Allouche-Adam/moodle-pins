@@ -1,8 +1,13 @@
 /* Moodle orange + navy, list layout like a MAL anime list. */
 body { --mp-accent:#f98012; --mp-navy:#1d2d44; --mp-line:#e3e6ea; font:14px/1.4 system-ui,sans-serif;
-  margin:0; width:560px; color:var(--mp-navy); background:#fff; }
+  margin:0; width:560px; color:var(--mp-navy); background:#fff;
+  /* One scrollbar: the body is a column capped at Chrome's 600px popup limit, and only the list
+     (.mp-body) scrolls. Header and footer used to push the page past 600px, adding a second bar. */
+  display:flex; flex-direction:column; max-height:600px; overflow:hidden; }
+/* In the side-tab iframe the frame can be shorter than 600px on small screens, so fit the frame. */
+.mp-in-frame body { width:auto; max-height:100vh; }
 header { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:var(--mp-navy); color:#fff; }
-.mp-body { max-height:540px; overflow-y:auto; scrollbar-color:var(--mp-accent) transparent; }
+.mp-body { flex:1; min-height:0; overflow-y:auto; scrollbar-color:var(--mp-accent) transparent; }
 .mp-group summary { cursor:pointer; padding:8px 14px; font-weight:700; background:#f6f7f9;
   border-bottom:1px solid var(--mp-line); display:flex; gap:8px; align-items:center; }
 .mp-count { background:var(--mp-accent); color:#fff; border-radius:999px; padding:0 8px; font-size:12px; }
