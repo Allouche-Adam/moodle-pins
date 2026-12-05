@@ -6,11 +6,13 @@ Moodle is slow, and finding a class means scrolling through every course you wer
 Moodle Pins lists them all in a small panel, sorted by semester (R3.xx → Semester 3, R4.xx → Semester 4),
 with a **Grades** button on each one and your favourites pinned at the top.
 
+![Opening the panel from the side tab, browsing semesters](screenshots/demo.gif)
+
 | English | Français |
 |---|---|
 | ![Panel in English](screenshots/panel-en.png) | ![Panneau en français](screenshots/panel-fr.png) |
 
-*Screenshots use sample courses.*
+*Screenshots use sample courses; the demo is a real IUT Toulouse account (course names only, no grades).*
 
 ## Features
 

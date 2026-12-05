@@ -1,5 +1,11 @@
 # Decisions
 
+## README demo GIF from a real account (2026-12-05)
+Chosen: the demo GIF is a recording of the author's real Moodle (course names, "0 % terminé", notification counts, browser toolbar), shrunk from 120 MB to 6.8 MB.
+Why: a real recording shows the panel working; course names are the public IUT curriculum and no grades are visible.
+Rejected: re-recording with sample courses (the screenshots still use them).
+Affects: narrows "screenshots use sample courses" in the license entry below to the still screenshots.
+
 ## Public repo, custom non-commercial license (2026-12-05)
 Chosen: a short plain-English license: free for non-commercial use, paid license needed to make money from it.
 Why: author's terms. Rejected: MIT (allows selling), PolyForm Noncommercial (fits, but has no "pay me" path stated and is long).

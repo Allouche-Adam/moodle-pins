@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- README: demo GIF of the panel (screenshots/demo.gif, 800 px, 15 fps, 6.8 MB).
+
 ## 1.6.1 (2026-12-05)
 - Fixed: the toolbar panel showed two scrollbars (page + list). Only the list scrolls now.
 - README with sample screenshots, non-commercial license.
