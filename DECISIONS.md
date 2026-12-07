@@ -1,5 +1,12 @@
 # Decisions
 
+## One codebase for Chrome and Firefox (2026-12-07)
+Chosen: same files for both; `browser_specific_settings.gecko` (ignored by Chrome with a harmless warning), `chrome.*` APIs (Firefox supports them).
+Firefox distribution: Mozilla-signed unlisted .xpi, uploaded by the author on addons.mozilla.org.
+Why: no second copy to maintain. Rejected: a separate Firefox build step.
+Access check: the panel asks for the Moodle permission with a button, since Firefox may not grant host_permissions at install.
+Unverified: whether the side-tab iframe on non-Moodle sites gets Moodle cookies in Firefox (Total Cookie Protection may partition them). The toolbar popup is unaffected.
+
 ## PolyForm Noncommercial 1.0.0 replaces the custom license (2026-12-07)
 Chosen: the official PolyForm Noncommercial text, unchanged, plus two `Required Notice:` lines (copyright + paid
 commercial license via issues), and CONTRIBUTING.md (contributors let the author relicense their code).

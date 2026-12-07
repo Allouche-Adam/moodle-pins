@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0 (2026-12-07)
+- Firefox support: Firefox add-on ID and "no data collected" statement in the manifest (passes Mozilla's `web-ext lint`, 0 warnings). Needs Firefox 142+.
+- If the browser hasn't granted access to Moodle (Firefox can leave it off), the panel shows an "Allow access to Moodle" button instead of failing.
+- License is now PolyForm Noncommercial 1.0.0, with CONTRIBUTING.md.
+
 ## Unreleased
 - README: French section; says it works for every IUT Toulouse student and teacher.
 - README: demo GIF of the panel (screenshots/demo.gif, 800 px, 15 fps, 6.8 MB).

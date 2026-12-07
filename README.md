@@ -25,7 +25,7 @@ with a **Grades** button on each one and your favourites pinned at the top.
 - **Never on quizzes**: the side tab doesn't appear on any page whose address contains "quiz".
 - **English / Français**: switch with the button in the panel header.
 
-## Install
+## Install (Chrome, Brave, Edge)
 
 1. Download `moodle-pins-vX.Y.Z.zip` from the [latest release](../../releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
@@ -33,6 +33,18 @@ with a **Grades** button on each one and your favourites pinned at the top.
 4. Log in to [moodle.iut-tlse3.fr](https://moodle.iut-tlse3.fr), then click the extension icon (pin it with the puzzle-piece menu).
 
 Works in Chrome, Brave, Edge and other Chromium browsers.
+
+## Install (Firefox)
+
+If the release has a `moodle-pins-vX.Y.Z.xpi` file, click it in Firefox and confirm: that's the permanent install.
+
+Without it, you can try the zip for one session (it's removed when Firefox restarts):
+
+1. Unzip `moodle-pins-vX.Y.Z.zip`.
+2. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on…**, then pick `manifest.json`.
+3. Click the extension icon. If it asks, click **Allow access to Moodle**.
+
+Needs Firefox 142 or newer.
 
 ## Privacy
 

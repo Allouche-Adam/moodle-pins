@@ -21,12 +21,16 @@ const STRINGS = {
     reportTip: "Grades (gradebook report), some teachers use this one", pin: "Pin to top", unpin: "Unpin",
     loggedOut: "Not logged in to Moodle. Log in at moodle.iut-tlse3.fr, then reopen this.",
     refused: "Moodle refused the course list.", switchTo: "Passer en français",
+    needAccess: "Moodle Pins needs permission to read your course list from moodle.iut-tlse3.fr.",
+    allow: "Allow access to Moodle",
     tabLabel: "Side tab:", everywhere: "On every site", moodle: "Only on Moodle", off: "Off" },
   fr: { title: "Mes cours", loading: "Chargement…", pinned: "Épinglés", semester: "Semestre", other: "Autres",
     done: " % terminé", grades: "Notes", gradesTip: "Notes (vue du cours)", report: "Relevé",
     reportTip: "Notes (rapport du carnet de notes), certains profs utilisent celui-ci", pin: "Épingler en haut",
     unpin: "Désépingler", loggedOut: "Pas connecté à Moodle. Connecte-toi sur moodle.iut-tlse3.fr, puis rouvre ceci.",
     refused: "Moodle a refusé la liste des cours.", switchTo: "Switch to English",
+    needAccess: "Moodle Pins a besoin d'une autorisation pour lire ta liste de cours sur moodle.iut-tlse3.fr.",
+    allow: "Autoriser l'accès à Moodle",
     tabLabel: "Onglet latéral :", everywhere: "Sur tous les sites", moodle: "Seulement sur Moodle", off: "Désactivé" },
 };
 const t = (key) => STRINGS[state.lang][key];
@@ -160,6 +164,14 @@ chrome.storage.local.get(Object.keys(state), async (saved) => {
     save("tabMode");
   });
   render(); // instant: last known list (or "Loading…")
+  // Chrome grants host_permissions at install; Firefox can leave them off (temporary add-ons, or the
+  // user switched it off), and then every Moodle request fails. Ask instead of showing a vague error.
+  const access = { origins: [`${BASE}/*`] };
+  if (await chrome.permissions.contains(access)) return refresh();
+  showAccessRequest(access);
+});
+
+async function refresh() {
   try {
     const courses = await fetchCourses();
     if (JSON.stringify(courses) === JSON.stringify(state.courses)) return; // nothing changed, don't redraw
@@ -169,4 +181,18 @@ chrome.storage.local.get(Object.keys(state), async (saved) => {
   } catch (e) {
     showError(e.message);
   }
-});
+}
+
+function showAccessRequest(access) {
+  const box = el("div", { class: "mp-msg" }, el("p", {}, t("needAccess")),
+    // permissions.request only works from a click, so it can't be called automatically.
+    el("button", { class: "mp-btn", onclick: async () => {
+      if (!(await chrome.permissions.request(access))) return;
+      box.remove();
+      refresh();
+    } }, t("allow")));
+  // Like showError: keep a cached list clickable, but don't leave "Loading…" under the button.
+  const body = document.querySelector(".mp-body");
+  if (state.courses) body.prepend(box);
+  else body.replaceChildren(box);
+}
