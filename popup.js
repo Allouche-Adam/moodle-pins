@@ -1,8 +1,9 @@
 // Moodle Pins: a panel listing every enrolled course, grouped by semester code.
 const BASE = "https://moodle.iut-tlse3.fr";
 
-// Course codes look like "R3.05", "R4.01", "SAE 3.02". The digit after R/SAE is the semester.
-const CODE_RE = /\b(?:R|SA[EÉ])\s?(\d)\.(\d+)/i;
+// The digit right after R or SAE is the semester. Teachers write the codes many ways:
+// "R3.05", "R3.A01" / "R3.A.01" (letter = parcours), "SAE 3.02", "SAÉ3.02", "S.A.E 3.02", "S.A.É. 3.02".
+const CODE_RE = /\b(?:R|S\.?\s?A\.?\s?[EÉé]\.?)\s?(\d)\s?\.\s?(?:[A-Z]\.?)?\d+/i;
 
 function semesterOf(course) {
   const m = (course.fullname + " " + course.shortname).match(CODE_RE);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1 (2026-12-07)
+- Fixed: courses written "S.A.E 3.02", "S.A.É. 4.01" or "R3.A01" (parcours letter) landed in "Other". They now go to their semester.
+- Added tests/course-codes.test.js (`node tests/course-codes.test.js`).
+
 ## 1.7.0 (2026-12-07)
 - Firefox support: Firefox add-on ID and "no data collected" statement in the manifest (passes Mozilla's `web-ext lint`, 0 warnings). Needs Firefox 142+.
 - If the browser hasn't granted access to Moodle (Firefox can leave it off), the panel shows an "Allow access to Moodle" button instead of failing.
