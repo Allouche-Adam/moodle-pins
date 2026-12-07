@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.3 (2026-12-07)
+- Fixed: the *Notes* / *Grades* button opened a Moodle error ("missing parameter (user)"). It now opens the gradebook report, which worked; the separate *Relevé* / *Report* button is gone.
+
 ## 1.7.2 (2026-12-07)
 - Fixed: SAÉs named with an "S" before the semester ("S.A.É. S3.C.01", "S.A.É. S4.C.01") landed in "Other". They now go to Semester 3 / 4.
 - French is now the default language for the panel and the side tab (was: the browser's language). English is one click away.

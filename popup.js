@@ -19,16 +19,14 @@ const state = { pins: [], openGroups: {}, courses: null, sesskey: null, tabMode:
 
 const STRINGS = {
   en: { title: "My classes", loading: "Loading…", pinned: "Pinned", semester: "Semester", other: "Other",
-    done: "% done", grades: "Grades", gradesTip: "Grades (course overview)", report: "Report",
-    reportTip: "Grades (gradebook report), some teachers use this one", pin: "Pin to top", unpin: "Unpin",
+    done: "% done", grades: "Grades", gradesTip: "Your grades in this course", pin: "Pin to top", unpin: "Unpin",
     loggedOut: "Not logged in to Moodle. Log in at moodle.iut-tlse3.fr, then reopen this.",
     refused: "Moodle refused the course list.", switchTo: "Passer en français",
     needAccess: "Moodle Pins needs permission to read your course list from moodle.iut-tlse3.fr.",
     allow: "Allow access to Moodle",
     tabLabel: "Side tab:", everywhere: "On every site", moodle: "Only on Moodle", off: "Off" },
   fr: { title: "Mes cours", loading: "Chargement…", pinned: "Épinglés", semester: "Semestre", other: "Autres",
-    done: " % terminé", grades: "Notes", gradesTip: "Notes (vue du cours)", report: "Relevé",
-    reportTip: "Notes (rapport du carnet de notes), certains profs utilisent celui-ci", pin: "Épingler en haut",
+    done: " % terminé", grades: "Notes", gradesTip: "Tes notes dans ce cours", pin: "Épingler en haut",
     unpin: "Désépingler", loggedOut: "Pas connecté à Moodle. Connecte-toi sur moodle.iut-tlse3.fr, puis rouvre ceci.",
     refused: "Moodle a refusé la liste des cours.", switchTo: "Switch to English",
     needAccess: "Moodle Pins a besoin d'une autorisation pour lire ta liste de cours sur moodle.iut-tlse3.fr.",
@@ -92,8 +90,9 @@ function courseRow(c, pinned, onPin) {
         sem ? el("span", { class: "mp-tag" }, `S${sem}`) : null,
         c.progress != null ? `${Math.round(c.progress)}${t("done")}` : "")),
     el("div", { class: "mp-actions" },
-      el("a", { class: "mp-btn", href: `${BASE}/course/user.php?mode=grade&id=${c.id}`, title: t("gradesTip") }, t("grades")),
-      el("a", { class: "mp-btn mp-ghost", href: `${BASE}/grade/report/user/index.php?id=${c.id}`, title: t("reportTip") }, t("report")),
+      // The gradebook report. Not course/user.php?mode=grade: that page needs the user's ID in the
+      // link and shows "missing parameter (user)" without it.
+      el("a", { class: "mp-btn", href: `${BASE}/grade/report/user/index.php?id=${c.id}`, title: t("gradesTip") }, t("grades")),
       el("button", { class: "mp-pin", title: pinned ? t("unpin") : t("pin"), "aria-pressed": String(pinned), onclick: () => onPin(c.id) }, pinned ? "★" : "☆")));
 }
 

@@ -1,5 +1,10 @@
 # Decisions
 
+## One grades button: the gradebook report (2026-12-07)
+Chosen: *Notes* links to grade/report/user/index.php?id=COURSE.
+Why: course/user.php?mode=grade needs &user=ID and errors without it (tested on the real Moodle). Rejected: putting the user ID
+in the link (would need reading it from Moodle, and the report already shows the same grades).
+
 ## French by default (2026-12-07)
 Chosen: the panel and side tab start in French; the FR/EN choice is saved and wins after that.
 Why: every user is at IUT Toulouse. Rejected: following the browser language (many students run their browser in English).

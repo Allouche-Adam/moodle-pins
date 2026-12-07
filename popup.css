@@ -26,7 +26,6 @@ header { display:flex; justify-content:space-between; align-items:center; paddin
 .mp-actions { display:flex; gap:6px; align-items:center; }
 .mp-btn { background:var(--mp-accent); color:#fff !important; border-radius:6px; padding:4px 10px;
   font-size:12px; font-weight:600; text-decoration:none !important; }
-.mp-ghost { background:none; color:var(--mp-accent) !important; border:1px solid var(--mp-accent); }
 .mp-pin { background:none; border:0; font-size:20px; color:var(--mp-accent); cursor:pointer; width:28px; }
 .mp-msg { padding:16px; margin:0; }
 .mp-err { color:#b91c1c; }

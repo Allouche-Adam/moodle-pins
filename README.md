@@ -18,7 +18,7 @@ with a **Grades** button on each one and your favourites pinned at the top.
 
 - **Grouped by semester**: course codes like `R3.05` or `SAE 4.01` decide the group. Everything else goes to *Other*.
 - **Pins**: star a class to keep it at the top.
-- **Grades in one click**: *Grades* opens the course's grade overview; *Report* opens the gradebook report, for teachers who post grades there.
+- **Grades in one click**: *Grades* opens your grades for that course.
 - **Opens instantly**: your list is saved locally and refreshed in the background.
 - **Toolbar icon or side tab**: open it from the extension icon, or from the orange *Classes* tab on the right edge of the page.
   The side tab can be set to *every site*, *only Moodle* or *off* (bottom of the panel).
@@ -66,7 +66,7 @@ Moodle Pins est une extension Chrome pour le Moodle de l'IUT de Toulouse (Univer
 
 - **Rangés par semestre** : les codes des cours de BUT (`R3.05`, `SAE 4.01`…) décident du groupe (Semestre 3, Semestre 4…). Le reste va dans *Autres*.
 - **Épingles** : mets une étoile sur un cours pour le garder en haut.
-- **Notes en un clic** : *Notes* ouvre le résumé des notes du cours, *Relevé* ouvre le carnet de notes.
+- **Notes en un clic** : *Notes* ouvre tes notes du cours.
 - **Instantané** : ta liste est gardée sur ton ordinateur et mise à jour en arrière-plan.
 - **Onglet « Cours »** sur le bord droit de la page, ou l'icône de l'extension. Jamais sur les pages de quiz.
 - **Français / English** : bouton dans l'en-tête du panneau.
