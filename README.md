@@ -67,5 +67,4 @@ Moodle Pins est une extension Chrome pour le Moodle de l'IUT de Toulouse (Univer
 
 ## License
 
-Free to use, share and modify **for non-commercial purposes**. If you make money with it, you need a paid license from the author first.
-See [LICENSE](LICENSE).
+Source available, not open source. Free to use, change and share for non-commercial purposes, as long as you credit Adam Allouche or link this repo: [PolyForm Noncommercial 1.0.0](LICENSE). Making money from it (selling it, or using it in something you sell) needs a paid license: [open an issue](https://github.com/Allouche-Adam/moodle-pins/issues) titled "Commercial license". Contributions welcome, see [CONTRIBUTING](CONTRIBUTING.md).

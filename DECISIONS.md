@@ -1,5 +1,12 @@
 # Decisions
 
+## PolyForm Noncommercial 1.0.0 replaces the custom license (2026-12-07)
+Chosen: the official PolyForm Noncommercial text, unchanged, plus two `Required Notice:` lines (copyright + paid
+commercial license via issues), and CONTRIBUTING.md (contributors let the author relicense their code).
+Why: author's standard for every public project; a vetted license text instead of a homemade one.
+Rejected: keeping the short custom license from 1.6.1 (reverses that decision below).
+Affects: README calls it "source available"; the zip ships LICENSE.
+
 ## README demo GIF from a real account (2026-12-05)
 Chosen: the demo GIF is a recording of the author's real Moodle (course names, "0 % terminé", notification counts, browser toolbar), shrunk from 120 MB to 6.8 MB.
 Why: a real recording shows the panel working; course names are the public IUT curriculum and no grades are visible.
