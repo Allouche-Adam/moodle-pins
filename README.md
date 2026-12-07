@@ -75,7 +75,9 @@ Moodle Pins est une extension Chrome pour le Moodle de l'IUT de Toulouse (Univer
 
 **Vie privée** : ton mot de passe n'est jamais vu ni gardé. L'extension parle seulement à `moodle.iut-tlse3.fr`, sans statistiques ni autre serveur. Tes cours, épingles et réglages restent dans ton navigateur.
 
-**Licence** : gratuit pour un usage non commercial. Pour gagner de l'argent avec, il faut d'abord une licence payante de l'auteur.
+**Firefox** : voir [Install (Firefox)](#install-firefox) plus haut. Firefox 142 ou plus récent.
+
+**Licence** : code source disponible (pas « open source »), sous [PolyForm Noncommercial 1.0.0](LICENSE). Gratuit pour utiliser, modifier et partager sans but commercial, en citant Adam Allouche ou ce dépôt. Pour gagner de l'argent avec, il faut d'abord une licence payante : [ouvre une issue](https://github.com/Allouche-Adam/moodle-pins/issues) intitulée « Commercial license ».
 
 ## License
 
