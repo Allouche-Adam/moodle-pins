@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.2 (2026-12-07)
+- Fixed: SAÉs named with an "S" before the semester ("S.A.É. S3.C.01", "S.A.É. S4.C.01") landed in "Other". They now go to Semester 3 / 4.
+- French is now the default language for the panel and the side tab (was: the browser's language). English is one click away.
+
 ## 1.7.1 (2026-12-07)
 - Fixed: courses written "S.A.E 3.02", "S.A.É. 4.01" or "R3.A01" (parcours letter) landed in "Other". They now go to their semester.
 - Added tests/course-codes.test.js (`node tests/course-codes.test.js`).

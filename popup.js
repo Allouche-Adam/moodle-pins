@@ -2,8 +2,9 @@
 const BASE = "https://moodle.iut-tlse3.fr";
 
 // The digit right after R or SAE is the semester. Teachers write the codes many ways:
-// "R3.05", "R3.A01" / "R3.A.01" (letter = parcours), "SAE 3.02", "SAÉ3.02", "S.A.E 3.02", "S.A.É. 3.02".
-const CODE_RE = /\b(?:R|S\.?\s?A\.?\s?[EÉé]\.?)\s?(\d)\s?\.\s?(?:[A-Z]\.?)?\d+/i;
+// "R3.05", "R3.A01" / "R3.A.01" (letter = parcours), "SAE 3.02", "SAÉ3.02", "S.A.E 3.02", "S.A.É. 3.02",
+// and SAÉs with an "S" before the semester: "S.A.É. S3.C.01".
+const CODE_RE = /\b(?:R|S\.?\s?A\.?\s?[EÉé]\.?\s?S?)\s?(\d)\s?\.\s?(?:[A-Z]\.?)?\d+/i;
 
 function semesterOf(course) {
   const m = (course.fullname + " " + course.shortname).match(CODE_RE);
@@ -14,7 +15,7 @@ function semesterOf(course) {
 // The popup is destroyed when it closes (and the side panel on every new page), so without this
 // cache every open would start from zero.
 const state = { pins: [], openGroups: {}, courses: null, sesskey: null, tabMode: "everywhere",
-  lang: navigator.language.startsWith("fr") ? "fr" : "en" }; // first open follows the browser language
+  lang: "fr" }; // French until the user switches; the saved choice then wins
 
 const STRINGS = {
   en: { title: "My classes", loading: "Loading…", pinned: "Pinned", semester: "Semester", other: "Other",

@@ -1,5 +1,9 @@
 # Decisions
 
+## French by default (2026-12-07)
+Chosen: the panel and side tab start in French; the FR/EN choice is saved and wins after that.
+Why: every user is at IUT Toulouse. Rejected: following the browser language (many students run their browser in English).
+
 ## Two release zips from one source, built by build.py (2026-12-07)
 Chosen: `python build.py` writes moodle-pins-chrome-vX.zip (manifest without `browser_specific_settings`) and
 moodle-pins-firefox-vX.zip (full manifest), with "/" paths inside.

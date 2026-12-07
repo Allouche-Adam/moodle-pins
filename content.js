@@ -25,7 +25,7 @@ if (window.top === window) {
   // Tab label follows the language chosen in the panel (stored as "lang").
   const LABELS = { en: ["Classes", "My classes"], fr: ["Cours", "Mes cours"] };
   const setLang = (lang) => {
-    const [label, title] = LABELS[lang] ?? LABELS[navigator.language.startsWith("fr") ? "fr" : "en"];
+    const [label, title] = LABELS[lang] ?? LABELS.fr; // French by default, like the panel
     btn.textContent = label;
     btn.title = title;
     if (frame) frame.title = title;
