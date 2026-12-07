@@ -4,6 +4,8 @@
 - Firefox support: Firefox add-on ID and "no data collected" statement in the manifest (passes Mozilla's `web-ext lint`, 0 warnings). Needs Firefox 142+.
 - If the browser hasn't granted access to Moodle (Firefox can leave it off), the panel shows an "Allow access to Moodle" button instead of failing.
 - License is now PolyForm Noncommercial 1.0.0, with CONTRIBUTING.md.
+- Separate Chrome and Firefox zips, built by `build.py`.
+- Fixed: Mozilla rejected the zip ("Invalid file name in archive: icons\icon128.png") because Windows PowerShell's Compress-Archive writes backslash paths. build.py writes "/" paths.
 
 ## Unreleased
 - README: French section; says it works for every IUT Toulouse student and teacher.

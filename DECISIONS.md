@@ -1,5 +1,12 @@
 # Decisions
 
+## Two release zips from one source, built by build.py (2026-12-07)
+Chosen: `python build.py` writes moodle-pins-chrome-vX.zip (manifest without `browser_specific_settings`) and
+moodle-pins-firefox-vX.zip (full manifest), with "/" paths inside.
+Why: Mozilla rejects backslash paths from Compress-Archive, and Chrome warns about the Firefox-only key.
+Rejected: one shared zip (Chrome warning, confusing for friends); Compress-Archive (broken paths).
+Affects: always build releases with build.py.
+
 ## One codebase for Chrome and Firefox (2026-12-07)
 Chosen: same files for both; `browser_specific_settings.gecko` (ignored by Chrome with a harmless warning), `chrome.*` APIs (Firefox supports them).
 Firefox distribution: Mozilla-signed unlisted .xpi, uploaded by the author on addons.mozilla.org.

@@ -27,7 +27,7 @@ with a **Grades** button on each one and your favourites pinned at the top.
 
 ## Install (Chrome, Brave, Edge)
 
-1. Download `moodle-pins-vX.Y.Z.zip` from the [latest release](../../releases/latest) and unzip it.
+1. Download `moodle-pins-chrome-vX.Y.Z.zip` from the [latest release](../../releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the unzipped folder.
 4. Log in to [moodle.iut-tlse3.fr](https://moodle.iut-tlse3.fr), then click the extension icon (pin it with the puzzle-piece menu).
@@ -40,7 +40,7 @@ If the release has a `moodle-pins-vX.Y.Z.xpi` file, click it in Firefox and conf
 
 Without it, you can try the zip for one session (it's removed when Firefox restarts):
 
-1. Unzip `moodle-pins-vX.Y.Z.zip`.
+1. Download `moodle-pins-firefox-vX.Y.Z.zip` from the [latest release](../../releases/latest) and unzip it.
 2. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on…**, then pick `manifest.json`.
 3. Click the extension icon. If it asks, click **Allow access to Moodle**.
 
@@ -71,7 +71,7 @@ Moodle Pins est une extension Chrome pour le Moodle de l'IUT de Toulouse (Univer
 - **Onglet « Cours »** sur le bord droit de la page, ou l'icône de l'extension. Jamais sur les pages de quiz.
 - **Français / English** : bouton dans l'en-tête du panneau.
 
-**Installer** : télécharge `moodle-pins-vX.Y.Z.zip` depuis la [dernière version](../../releases/latest), décompresse-le, ouvre `chrome://extensions`, active le **Mode développeur**, clique sur **Charger l'extension non empaquetée** et choisis le dossier. Connecte-toi ensuite sur [moodle.iut-tlse3.fr](https://moodle.iut-tlse3.fr). Marche aussi sur Brave, Edge et les autres navigateurs Chromium.
+**Installer** : télécharge `moodle-pins-chrome-vX.Y.Z.zip` depuis la [dernière version](../../releases/latest), décompresse-le, ouvre `chrome://extensions`, active le **Mode développeur**, clique sur **Charger l'extension non empaquetée** et choisis le dossier. Connecte-toi ensuite sur [moodle.iut-tlse3.fr](https://moodle.iut-tlse3.fr). Marche aussi sur Brave, Edge et les autres navigateurs Chromium.
 
 **Vie privée** : ton mot de passe n'est jamais vu ni gardé. L'extension parle seulement à `moodle.iut-tlse3.fr`, sans statistiques ni autre serveur. Tes cours, épingles et réglages restent dans ton navigateur.
 
